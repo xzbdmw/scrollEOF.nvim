@@ -4,6 +4,9 @@ local mode_disabled = false
 local filetype_disabled = false
 
 local function check_eof_scrolloff(ev)
+	if vim.api.nvim_get_current_tabpage() == 2 and vim.startswith(vim.api.nvim_buf_get_name(0), "/private/var") then
+		return
+	end
 	if mode_disabled or filetype_disabled then
 		return
 	end
